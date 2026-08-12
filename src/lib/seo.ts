@@ -13,20 +13,29 @@ export function createMetadata({
   description,
   path = "/",
   image = "/images/services/hero-bay.jpg",
+  noIndex = false,
+  keywords,
 }: {
   title: string;
   description: string;
   path?: string;
   image?: string;
+  noIndex?: boolean;
+  keywords?: string[];
 }): Metadata {
   const url = absoluteUrl(path);
   const fullTitle = title.includes("G-Motors") ? title : `${title} — G-Motors`;
+  const ogImage = absoluteUrl(image);
 
   return {
     title: fullTitle,
     description,
+    keywords: keywords?.length ? keywords : undefined,
     metadataBase: new URL(baseUrl),
     alternates: { canonical: url },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
     openGraph: {
       type: "website",
       locale: "ru_RU",
@@ -34,13 +43,13 @@ export function createMetadata({
       siteName: siteConfig.name,
       title: fullTitle,
       description,
-      images: [{ url: absoluteUrl(image), width: 1200, height: 630, alt: fullTitle }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [absoluteUrl(image)],
+      images: [ogImage],
     },
   };
 }

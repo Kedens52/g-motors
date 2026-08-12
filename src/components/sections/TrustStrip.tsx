@@ -25,16 +25,16 @@ export function TrustStrip() {
           description="Только то, что уже подтверждено в материалах G-Motors."
         />
 
-        <div className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-3 xl:grid-cols-6">
           {items.map((item) => (
-            <div key={item.label} className="bg-surface p-5">
-              <p className="text-xs uppercase tracking-[0.08em] text-muted">
+            <div key={item.label} className="bg-surface p-4 sm:p-5">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-muted sm:text-xs">
                 {item.label}
               </p>
-              <p className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+              <p className="mt-2 text-xl font-semibold tracking-[-0.03em] sm:mt-3 sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-1 text-sm text-muted">{item.note}</p>
+              <p className="mt-1 text-xs text-muted sm:text-sm">{item.note}</p>
             </div>
           ))}
         </div>

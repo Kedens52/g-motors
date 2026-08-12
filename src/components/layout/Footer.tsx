@@ -1,23 +1,17 @@
 import Link from "next/link";
-import Image from "next/image";
 import { footerNav } from "@/data/navigation";
 import { services } from "@/data/services";
 import { locations } from "@/data/locations";
 import { siteConfig } from "@/data/site";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 export function Footer() {
   return (
     <footer className="bg-graphite text-white">
-      <div className="container-site py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <div className="container-site py-12 md:py-20">
+        <div className="grid gap-10 md:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Image
-              src="/images/brand/logo.png"
-              alt="G-Motors"
-              width={140}
-              height={48}
-              className="h-10 w-auto object-contain brightness-0 invert"
-            />
+            <BrandLogo variant="full" href="/" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
               Специализированный технический центр BMW и магазин новых / контрактных запчастей.
               Сервис, склад и установка — в одной системе.

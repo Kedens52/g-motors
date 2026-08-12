@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+  <!-- M-stripe mark: blue / purple / red D -->
+  <g transform="skewX(-18) translate(28,0)">
+    <rect x="0" y="18" width="28" height="84" fill="#00A0E3"/>
+    <rect x="40" y="18" width="28" height="84" fill="#2B2E8C"/>
+    <!-- stylized D -->
+    <path
+      fill="#E30613"
+      d="M80 18h52c28 0 48 18 48 42s-20 42-48 42H80V18zm28 22v40h22c14 0 22-8 22-20s-8-20-22-20H108z"
+    />
+  </g>
+</svg>

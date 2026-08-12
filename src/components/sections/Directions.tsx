@@ -52,25 +52,27 @@ export function Directions() {
             <Link
               key={item.href + item.label}
               href={item.href}
-              className={`group relative min-h-[280px] overflow-hidden ${item.span}`}
+              className={`group relative isolate min-h-[220px] overflow-hidden bg-graphite sm:min-h-[260px] lg:min-h-[300px] ${item.span}`}
             >
-              <div className="card-media absolute inset-0">
-                <Image
-                  src={item.image}
-                  alt={item.label}
-                  fill
-                  className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]"
-                  sizes="(max-width:1024px) 100vw, 50vw"
-                />
-              </div>
-              <div className="relative z-10 flex h-full min-h-[280px] flex-col justify-end p-5 md:p-6">
-                <p className="text-xs font-medium uppercase tracking-[0.08em] text-white/70">
+              <Image
+                src={item.image}
+                alt={item.label}
+                fill
+                className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]"
+                sizes="(max-width:1024px) 100vw, 50vw"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/65 to-graphite/20"
+                aria-hidden
+              />
+              <div className="relative z-10 flex h-full min-h-[220px] flex-col justify-end p-4 sm:min-h-[260px] sm:p-5 md:min-h-[300px] md:p-6">
+                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-white/75 sm:text-xs">
                   {item.label}
                 </p>
-                <h3 className="mt-2 whitespace-pre-line text-2xl font-semibold tracking-[-0.03em] text-white md:text-[28px]">
+                <h3 className="mt-1.5 whitespace-pre-line text-xl font-semibold tracking-[-0.03em] text-white sm:mt-2 sm:text-2xl md:text-[28px]">
                   {item.title}
                 </h3>
-                <span className="mt-4 inline-flex w-fit items-center gap-2 text-sm text-white transition-transform duration-[var(--duration)] group-hover:translate-x-1">
+                <span className="mt-4 inline-flex w-fit items-center gap-2 border-b border-brand-red/80 pb-0.5 text-sm text-white transition-transform duration-[var(--duration)] group-hover:translate-x-1 group-hover:border-brand-blue">
                   {item.cta} →
                 </span>
               </div>

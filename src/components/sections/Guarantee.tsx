@@ -6,7 +6,7 @@ export function Guarantee() {
   return (
     <section className="bg-graphite text-white">
       <div className="container-site section-pad">
-        <p className="eyebrow text-white/55 before:bg-gradient-to-r before:from-brand-blue before:to-brand-red">
+        <p className="eyebrow text-white/55">
           Гарантия
         </p>
         <h2 className="section-title mt-3 text-white">Условие работы, а не слоган</h2>
@@ -34,7 +34,7 @@ export function Guarantee() {
         </div>
 
         <div className="mt-8">
-          <Button asChild variant="invert">
+          <Button asChild variant="invert" size="lg" className="w-full sm:w-auto">
             <Link href="/contacts#booking">Записаться в сервис</Link>
           </Button>
         </div>

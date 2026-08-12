@@ -31,37 +31,37 @@ export function QuickSearch() {
     });
   }
 
-  const tabs: { id: Tab; label: string }[] = [
-    { id: "service", label: "Сервис" },
-    { id: "part", label: "Запчасть" },
-    { id: "donor", label: "Авто в разборе" },
+  const tabs: { id: Tab; label: string; short: string }[] = [
+    { id: "service", label: "Сервис", short: "Сервис" },
+    { id: "part", label: "Запчасть", short: "Запчасть" },
+    { id: "donor", label: "Авто в разборе", short: "Разбор" },
   ];
 
   return (
-    <div className="border border-border bg-surface p-4 shadow-[var(--shadow-soft)] md:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium">Что вам нужно?</p>
-        <div className="inline-flex rounded-[var(--radius-md)] border border-border bg-background p-1">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={cn(
-                "min-h-9 rounded-[var(--radius-sm)] px-3 text-sm transition-colors",
-                tab === t.id
-                  ? "bg-graphite text-white"
-                  : "text-muted hover:text-foreground"
-              )}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+    <div className="border border-border bg-surface p-3 shadow-[var(--shadow-soft)] sm:p-4 md:p-5">
+      <p className="mb-3 text-sm font-medium">Что вам нужно?</p>
+
+      <div className="grid grid-cols-3 gap-1 rounded-[var(--radius-md)] border border-border bg-background p-1">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id)}
+            className={cn(
+              "min-h-11 rounded-[var(--radius-sm)] px-1 text-[13px] transition-colors sm:px-3 sm:text-sm",
+              tab === t.id
+                ? "bg-brand-purple !text-white"
+                : "text-muted hover:text-foreground"
+            )}
+          >
+            <span className="sm:hidden">{t.short}</span>
+            <span className="hidden sm:inline">{t.label}</span>
+          </button>
+        ))}
       </div>
 
       {tab === "part" ? (
-        <div className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_1.4fr_auto]">
+        <div className="mt-3 grid gap-2.5 sm:mt-4 sm:gap-3 md:grid-cols-[1fr_1fr_1.4fr_auto]">
           <select
             className="ui-input"
             value={make}
@@ -96,6 +96,8 @@ export function QuickSearch() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="VIN или номер детали"
             aria-label="VIN или номер детали"
+            inputMode="text"
+            autoCapitalize="characters"
           />
           <Button asChild className="w-full md:w-auto">
             <Link
@@ -111,7 +113,7 @@ export function QuickSearch() {
       ) : null}
 
       {tab === "service" ? (
-        <div className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_1.4fr_auto]">
+        <div className="mt-3 grid gap-2.5 sm:mt-4 sm:gap-3 md:grid-cols-[1fr_1fr_1.4fr_auto]">
           <select
             className="ui-input"
             value={make}
@@ -165,11 +167,11 @@ export function QuickSearch() {
       ) : null}
 
       {tab === "donor" ? (
-        <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center">
+        <div className="mt-3 flex flex-col gap-3 sm:mt-4 md:flex-row md:items-center">
           <p className="flex-1 text-sm text-muted">
             Контрактные детали с автомобилей в разборе — смотрите доноров и узлы.
           </p>
-          <Button asChild>
+          <Button asChild className="w-full md:w-auto">
             <Link href="/donor-cars">Смотреть автомобили</Link>
           </Button>
         </div>

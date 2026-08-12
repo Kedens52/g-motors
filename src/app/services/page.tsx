@@ -25,7 +25,7 @@ export default function ServicesPage() {
         ]}
       />
       <ServicesCatalogJsonLd />
-      <Section className="">
+      <Section>
         <Container>
           <Eyebrow>Услуги</Eyebrow>
           <DisplayHeading as="h1" className="mt-4 text-[clamp(2.6rem,6vw,5rem)]">

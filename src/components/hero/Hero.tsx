@@ -11,7 +11,7 @@ export function Hero() {
         <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6 xl:col-span-5">
             <div className="mb-6 h-1 w-16 bg-[linear-gradient(90deg,#6bb4e8_0%,#1c4b8f_50%,#c4122f_100%)]" aria-hidden />
-            <Eyebrow>G-Motors · Санкт-Петербург</Eyebrow>
+            <Eyebrow>ДрайМоторс · Санкт-Петербург</Eyebrow>
             <h1 className="display mt-6 text-[clamp(2.75rem,7vw,6.5rem)] text-foreground">
               Специализированный
               <br />

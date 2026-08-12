@@ -4,17 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] text-[13px] font-medium tracking-[0.01em] transition-colors duration-[var(--duration)] ease-[var(--ease)] disabled:pointer-events-none disabled:opacity-45 min-h-12 px-5",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] text-[13px] font-medium tracking-[0.01em] no-underline transition-colors duration-[var(--duration)] ease-[var(--ease)] disabled:pointer-events-none disabled:opacity-45 min-h-12 px-5",
   {
     variants: {
       variant: {
-        primary: "bg-graphite text-white hover:bg-graphite-soft",
+        primary:
+          "bg-graphite !text-white hover:bg-graphite-soft hover:!text-white focus-visible:!text-white visited:!text-white",
         secondary:
-          "bg-surface text-foreground border border-border hover:border-foreground/40 hover:bg-surface-secondary",
-        accent: "bg-brand-blue text-white hover:brightness-110",
-        ghost: "bg-transparent text-foreground hover:bg-surface-secondary",
-        light: "bg-white text-graphite border border-border hover:bg-surface-secondary",
-        invert: "bg-white text-graphite hover:bg-surface-secondary",
+          "bg-surface !text-foreground border border-border hover:border-foreground/40 hover:bg-surface-secondary hover:!text-foreground",
+        accent:
+          "bg-brand-purple !text-white hover:brightness-110 hover:!text-white focus-visible:!text-white visited:!text-white",
+        ghost:
+          "bg-transparent !text-foreground hover:bg-surface-secondary hover:!text-foreground",
+        light:
+          "bg-white !text-graphite border border-border hover:bg-surface-secondary hover:!text-graphite",
+        invert:
+          "bg-white !text-graphite hover:bg-surface-secondary hover:!text-graphite",
       },
       size: {
         default: "min-h-12 px-5",
@@ -41,7 +46,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : "button";
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={cn(buttonVariants({ variant, size }), className)}
         ref={ref}
         {...props}
       />

@@ -7,7 +7,7 @@ export function FinalCta() {
   return (
     <section className="bg-background">
       <div className="container-site section-pad">
-        <div className="grid gap-8 border border-border bg-surface p-6 md:grid-cols-12 md:items-end md:p-8 lg:p-10">
+        <div className="grid gap-6 border border-border bg-surface p-4 sm:gap-8 sm:p-6 md:grid-cols-12 md:items-end md:p-8 lg:p-10">
           <div className="md:col-span-7">
             <SectionHeading
               eyebrow="Дальше"

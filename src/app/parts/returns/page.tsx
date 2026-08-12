@@ -23,7 +23,7 @@ export default function PartsReturnsPage() {
           { name: "Резерв и возврат", path: "/parts/returns" },
         ]}
       />
-      <Section className="">
+      <Section>
         <Container>
           <Eyebrow>Магазин</Eyebrow>
           <DisplayHeading as="h1" className="mt-4 text-[clamp(2.4rem,5vw,4.2rem)]">

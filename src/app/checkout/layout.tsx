@@ -5,6 +5,7 @@ export const metadata: Metadata = createMetadata({
   title: "Оформление заказа",
   description: "Оформление заказа запчастей G-Motors.",
   path: "/checkout",
+  noIndex: true,
 });
 
 export default function CheckoutLayout({

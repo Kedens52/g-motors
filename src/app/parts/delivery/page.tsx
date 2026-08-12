@@ -23,7 +23,7 @@ export default function PartsDeliveryPage() {
           { name: "Доставка и оплата", path: "/parts/delivery" },
         ]}
       />
-      <Section className="">
+      <Section>
         <Container>
           <Eyebrow>Магазин</Eyebrow>
           <DisplayHeading as="h1" className="mt-4 text-[clamp(2.4rem,5vw,4.2rem)]">

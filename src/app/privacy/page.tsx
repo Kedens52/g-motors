@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           { name: "Политика конфиденциальности", path: "/privacy" },
         ]}
       />
-      <Section className="">
+      <Section>
         <Container>
           <Eyebrow>Документы</Eyebrow>
           <DisplayHeading as="h1" className="mt-4 max-w-4xl text-[clamp(2.2rem,4.5vw,3.8rem)]">

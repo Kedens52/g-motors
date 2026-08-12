@@ -51,10 +51,10 @@ export function PartsFinder({
     });
   }
 
-  const tabs: { id: Mode; label: string }[] = [
-    { id: "vehicle", label: "По автомобилю" },
-    { id: "oem", label: "По номеру детали" },
-    { id: "vin", label: "По VIN" },
+  const tabs: { id: Mode; label: string; short: string }[] = [
+    { id: "vehicle", label: "По автомобилю", short: "Авто" },
+    { id: "oem", label: "По номеру детали", short: "Артикул" },
+    { id: "vin", label: "По VIN", short: "VIN" },
   ];
 
   const popular = partCategories.slice(0, 7);
@@ -75,21 +75,22 @@ export function PartsFinder({
           <p className="text-sm font-medium">Быстрый подбор</p>
         )}
 
-        <div className="mt-6 border border-border bg-surface p-4 md:p-6">
-          <div className="inline-flex w-full flex-wrap gap-1 rounded-[var(--radius-md)] border border-border bg-background p-1 sm:w-auto">
+        <div className="mt-6 border border-border bg-surface p-3 sm:p-4 md:p-6">
+          <div className="grid w-full grid-cols-3 gap-1 rounded-[var(--radius-md)] border border-border bg-background p-1 sm:inline-flex sm:w-auto sm:flex-wrap">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setMode(t.id)}
                 className={cn(
-                  "min-h-10 flex-1 rounded-[var(--radius-sm)] px-3 text-sm transition-colors sm:flex-none",
+                  "min-h-11 rounded-[var(--radius-sm)] px-2 text-[13px] transition-colors sm:min-h-10 sm:flex-none sm:px-3 sm:text-sm",
                   mode === t.id
-                    ? "bg-graphite text-white"
+                    ? "bg-brand-purple !text-white"
                     : "text-muted hover:text-foreground"
                 )}
               >
-                {t.label}
+                <span className="sm:hidden">{t.short}</span>
+                <span className="hidden sm:inline">{t.label}</span>
               </button>
             ))}
           </div>

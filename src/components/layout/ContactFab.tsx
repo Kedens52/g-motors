@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, Phone, X } from "lucide-react";
+import { MessageCircle, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
+/** Desktop-only contact FAB — на mobile связь через header/phone и sticky CTA */
 export function ContactFab() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -36,10 +37,10 @@ export function ContactFab() {
   ];
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 md:bottom-8 md:right-8" ref={panelRef}>
+    <div className="fixed bottom-8 right-8 z-50 hidden md:block" ref={panelRef}>
       {open ? (
         <div
-          className="mb-3 w-[min(100vw-2.5rem,280px)] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface shadow-[var(--shadow-lift)]"
+          className="mb-3 w-[280px] overflow-hidden border border-border bg-surface shadow-[var(--shadow-lift)]"
           role="menu"
           aria-label="Способы связи"
         >
@@ -64,15 +65,14 @@ export function ContactFab() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-graphite px-4 text-white shadow-[var(--shadow-soft)]",
+          "inline-flex h-12 items-center justify-center gap-2 bg-graphite px-4 !text-white shadow-[var(--shadow-soft)]",
           open && "bg-graphite-soft"
         )}
         aria-expanded={open}
         aria-label={open ? "Закрыть контакты" : "Связаться"}
       >
         {open ? <X className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
-        <span className="hidden text-sm sm:inline">{open ? "Закрыть" : "Связь"}</span>
-        {!open ? <Phone className="h-3.5 w-3.5 opacity-60 sm:hidden" /> : null}
+        <span className="text-sm">{open ? "Закрыть" : "Связь"}</span>
       </button>
     </div>
   );

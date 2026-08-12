@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactFab } from "@/components/layout/ContactFab";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { LocalBusinessJsonLd } from "@/components/seo/JsonLd";
+import { LocalBusinessJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
@@ -31,7 +31,8 @@ export const metadata: Metadata = {
     path: "/",
   }),
   icons: {
-    icon: "/images/brand/logo.png",
+    icon: [{ url: "/images/brand/brand-mark.png", type: "image/png" }],
+    apple: "/images/brand/brand-mark.png",
   },
 };
 
@@ -44,9 +45,15 @@ export default function RootLayout({
     <html lang="ru">
       <body className={`${plex.variable} ${mono.variable} font-sans antialiased`}>
         <LocalBusinessJsonLd />
+        <WebsiteJsonLd />
+        <a href="#main-content" className="skip-link">
+          Перейти к содержимому
+        </a>
         <AppProviders>
           <Header />
-          <main className="min-h-screen pb-24 md:pb-0">{children}</main>
+          <main id="main-content" className="min-h-screen pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+            {children}
+          </main>
           <Footer />
           <ContactFab />
           <MobileStickyCta />

@@ -27,7 +27,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <Section className="">
+      <Section>
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">

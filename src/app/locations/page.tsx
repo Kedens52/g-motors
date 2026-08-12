@@ -25,7 +25,7 @@ export default function LocationsPage() {
         ]}
       />
 
-      <Section className="">
+      <Section>
         <Container>
           <Eyebrow>Локации</Eyebrow>
           <DisplayHeading as="h1" className="mt-4 text-[clamp(2.5rem,5.5vw,4.75rem)]">

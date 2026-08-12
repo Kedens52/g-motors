@@ -2,57 +2,72 @@
 
 import { useState } from "react";
 import { faqItems } from "@/data/content";
-import { Container, DisplayHeading, Eyebrow, Section } from "@/components/ui/layout";
-import { Reveal } from "@/components/ui/motion";
+import { SectionHeading } from "@/components/ui/layout";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <Section>
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <Eyebrow>FAQ</Eyebrow>
-            <DisplayHeading className="mt-4 text-[clamp(2.2rem,4vw,3.5rem)]">
-              Вопросы
-              <br />
-              до записи
-            </DisplayHeading>
-            <p className="mt-4 text-sm text-muted">
-              Ответы опираются на опубликованные данные сервиса. Где точной
-              информации нет — это отмечено прямо в ответе.
-            </p>
-          </Reveal>
+    <section id="faq" className="section-pad bg-background">
+      <div className="container-site">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              eyebrow="FAQ"
+              title="Вопросы до записи"
+              description="Ответы по опубликованным данным сервиса. Где точной информации нет — это отмечено в ответе."
+            />
+          </div>
 
           <div className="lg:col-span-8">
             <div className="divide-y divide-border border-y border-border">
               {faqItems.map((item, i) => {
                 const isOpen = open === i;
+                const panelId = `faq-panel-${i}`;
+                const buttonId = `faq-button-${i}`;
                 return (
-                  <Reveal key={item.q} delay={i * 0.02}>
-                    <button
-                      type="button"
-                      className="flex w-full items-start justify-between gap-6 py-5 text-left"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpen(isOpen ? null : i)}
-                    >
-                      <span className="text-base md:text-lg tracking-[-0.02em]">{item.q}</span>
-                      <span className={cn("mt-1 text-muted", isOpen && "text-accent")}>
-                        {isOpen ? "−" : "+"}
-                      </span>
-                    </button>
+                  <div key={item.q}>
+                    <h3>
+                      <button
+                        id={buttonId}
+                        type="button"
+                        className="flex w-full min-h-14 items-start justify-between gap-3 py-4 text-left sm:gap-6 sm:py-5"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpen(isOpen ? null : i)}
+                      >
+                        <span className="text-base tracking-[-0.02em] md:text-lg">
+                          {item.q}
+                        </span>
+                        <span
+                          className={cn(
+                            "mt-1 shrink-0 text-lg text-muted",
+                            isOpen && "text-brand-blue"
+                          )}
+                          aria-hidden
+                        >
+                          {isOpen ? "−" : "+"}
+                        </span>
+                      </button>
+                    </h3>
                     {isOpen ? (
-                      <p className="pb-5 pr-8 text-sm leading-relaxed text-muted">{item.a}</p>
+                      <p
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className="pb-5 pr-8 text-sm leading-relaxed text-muted"
+                      >
+                        {item.a}
+                      </p>
                     ) : null}
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
           </div>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }
